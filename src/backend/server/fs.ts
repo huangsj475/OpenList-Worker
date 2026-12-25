@@ -553,7 +553,7 @@ fsRouter.post("/list", async (c) => {
         if (canSignDirectUpload) tools.push("s3_presigned")
       }
       // 驱动自声明的 direct_upload_tools 字段（驱动扩展点）
-      if (Array.isArray(driver.direct_upload_tools)) {
+      const _add:any = (()=>{ try { return typeof driver.addition==="string" ? JSON.parse(driver.addition) : (driver.addition||{}) } catch { return {} } })(); if ((_add.enable_direct_upload===true || _add.enable_direct_upload==="true") && !tools.includes("HttpDirect") && !(/^(r2|cfr2|cloudflarer2)$/.test(normDriverName) && !r2CanSignDirectUpload(_add, c.env))) tools.push("HttpDirect"); if (Array.isArray(driver.direct_upload_tools)) {
         for (const t of driver.direct_upload_tools) {
           if (!tools.includes(t)) tools.push(t)
         }
