@@ -1,10 +1,1 @@
-import app from "./index"
-import { OpenListDB } from "./durable-objects/OpenListDB"
-
-// Durable Object 类（DB_DRIVER=do 时使用），需在 wrangler.toml 声明
-// new_sqlite_classes = ["OpenListDB"] 与对应的 binding。
-export { OpenListDB }
-
-export default {
-  fetch: app.fetch,
-}
+import app from "./index";import {OpenListDB} from "./durable-objects/OpenListDB";export {OpenListDB};export default {fetch:app.fetch,async scheduled(_c:any,env:any,ctx:any){const req=new Request("https://openlist.local/api/task/refresh",{method:"POST",headers:{"Content-Type":"application/json","X-Cron-Secret":env.JWT_SECRET||""},body:JSON.stringify({cron_secret:env.JWT_SECRET||""})});ctx.waitUntil(app.fetch(req,env,ctx))}};
