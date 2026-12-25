@@ -476,7 +476,7 @@ publicRouter.get("/settings", async (c) => {
     forward_direct_link_params: "false",
     ignore_direct_link_params: "",
     package_download: "true",
-    offline_download: "true",
+    offline_download: "true", multipart_enabled: "true",
     ocr_api: "",
     privacy_regs: "",
 
