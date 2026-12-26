@@ -209,8 +209,7 @@ app.all("*", async (c) => {
         headers.set("Content-Type", "text/html; charset=utf-8")
         // 未配置 ASSET_URLS 时零开销直通：不改写 HTML，流式透传响应体
         if (!isCdnConfigured(env)) { headers.delete("content-encoding"); headers.delete("content-length"); let _html = await res.text(); try { const _db = await getDb(env); const _s: Record<string, string> = {}; for (const _it of (_db?.settings || [])) if (_it?.key) _s[_it.key] = _it.value ?? ""; _html = _html.replace("<!-- customize head -->", _s.customize_head || "").replace("<!-- customize body -->", _s.customize_body || "") } catch {} return new Response(_html, { status: res.status, headers }) }
-          return new Response(res.body, { status: res.status, headers })
-        }
+          
         // HTML 入口：注入 cdn 让浏览器直连 CDN 取静态资源。优先用本地 HTML
         // （CDN 上有同一套哈希时，npmmirror 这类不返回 .html 的 CDN 也能用），
         // 否则改用 CDN 自己的 index.html 保证哈希同源；都不可用则不注入。
