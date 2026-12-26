@@ -9,7 +9,7 @@ import {
 } from "./server/assets"
 import { webdavRouter } from "./server/webdav"
 import { s3Router } from "./server/s3"
-import { setEnvCtx } from "./internal/model/db"
+import { getDb, setEnvCtx } from "./internal/model/db"
 import { embyRouter, subsonicRouter } from "./server/emby"
 import { getStoreConfigErrorDetail } from "./internal/model/store/backend"
 import { storageErrorSummary, uiStorageError } from "./server/storage-error"
@@ -208,7 +208,7 @@ app.all("*", async (c) => {
         headers.set("Cache-Control", "no-cache, must-revalidate")
         headers.set("Content-Type", "text/html; charset=utf-8")
         // 未配置 ASSET_URLS 时零开销直通：不改写 HTML，流式透传响应体
-        if (!isCdnConfigured(env)) {
+        if (!isCdnConfigured(env)) { headers.delete("content-encoding"); headers.delete("content-length"); let _html = await res.text(); try { const _db = await getDb(env); const _s: Record<string, string> = {}; for (const _it of (_db?.settings || [])) if (_it?.key) _s[_it.key] = _it.value ?? ""; _html = _html.replace("<!-- customize head -->", _s.customize_head || "").replace("<!-- customize body -->", _s.customize_body || "") } catch {} return new Response(_html, { status: res.status, headers }) }
           return new Response(res.body, { status: res.status, headers })
         }
         // HTML 入口：注入 cdn 让浏览器直连 CDN 取静态资源。优先用本地 HTML
