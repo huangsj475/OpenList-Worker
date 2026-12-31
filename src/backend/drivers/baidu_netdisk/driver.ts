@@ -76,7 +76,7 @@ export class BaiduDriver implements StorageDriver {
     this.client = new BaiduClient(this.addition, onTokenUpdate)
   }
 
-  async init(): Promise<void> {
+  async getDetails(): Promise<{ total_space?: number; used_space?: number }> { try { const q = await this.client.quota(); return { total_space: Number(q?.total) || 0, used_space: Number(q?.used) || 0 } } catch { return {} } } async init(): Promise<void> {
     const a = this.addition
     // upload_thread clamp 1..32 (Go Init)
     let thread = parseInt(a.upload_thread || "3", 10)
