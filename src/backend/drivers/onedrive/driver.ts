@@ -67,7 +67,7 @@ export class Onedrive implements StorageDriver {
     this.onTokenUpdate = onTokenUpdate
   }
 
-  async init(): Promise<void> {
+  async getDetails(): Promise<{ total_space?: number; used_space?: number }> { if (this.disable_disk_usage) return {}; try { const drive: any = await getDrive(this); const quota: any = drive?.quota || {}; return { total_space: Number(quota.total) || 0, used_space: Number(quota.used) || 0 } } catch { return {} } } async init(): Promise<void> {
     // Normalize types from DB addition which might be strings
     if (typeof this.is_sharepoint === "string") {
       this.is_sharepoint =
