@@ -488,7 +488,7 @@ fsRouter.post("/list", async (c) => {
             thumb: item.thumb || "",
             type: item.type ?? 0,
             hashinfo: hashInfoStr,
-            hash_info: hashInfo,
+            hash_info: hashInfo, mount_details: item.mount_details || undefined,
           }
         }),
     )
@@ -749,7 +749,7 @@ fsRouter.post("/get", async (c) => {
         sign,
         thumb: (item as any).thumb || "",
         type: item.type ?? 0,
-        raw_url: rawUrlWithSign,
+        raw_url: rawUrlWithSign, mount_details: (item as any).mount_details || undefined,
         readme: getReadme(meta, reqPath),
         header: getHeader(meta, reqPath),
         provider,
