@@ -59,7 +59,7 @@ export class AliasDriver implements StorageDriver {
     }
   }
 
-  async init(): Promise<void> {
+  async getDetails(): Promise<{ total_space?: number; used_space?: number }> { const pass: any = this.addition.details_pass_through; if (pass === false || String(pass).toLowerCase() === "false") return {}; try { const targets = this.getTargetsForPath("/"); if (targets.length === 0) return {}; const { getMountDetailsByPath } = await import("../../internal/op/details"); const d = await getMountDetailsByPath(targets[0].targetFullPath); return d || {} } catch { return {} } } async init(): Promise<void> {
     this.parsePaths()
   }
 
