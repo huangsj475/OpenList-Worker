@@ -6,7 +6,7 @@ import {
   getKvStatus,
   getStoreStatus,
 } from "../internal/model/db"
-import { getDriver } from "../internal/op/storage"
+import { getDriver } from "../internal/op/storage"; import { withManageDetails } from "../internal/op/details"
 import { search } from "../internal/op/search"
 import { checkAdminAuth } from "../pkg/utils"
 import { safeErrorMessage } from "../pkg/errs"
@@ -69,7 +69,7 @@ adminRouter.get("/storage/list", async (c) => {
   return c.json({
     code: 200,
     message: "success",
-    data: { content, total: content.length },
+    data: { content: await withManageDetails(db, content), total: content.length },
   })
 })
 
@@ -119,7 +119,7 @@ adminRouter.get("/storage/get", async (c) => {
   return c.json({
     code: 200,
     message: "success",
-    data: storage,
+    data: (await withManageDetails(db, [storage]))[0],
   })
 })
 
