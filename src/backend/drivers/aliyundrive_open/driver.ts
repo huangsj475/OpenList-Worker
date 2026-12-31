@@ -31,7 +31,7 @@ export class AliyundriveOpen implements StorageDriver {
     this.client = new AliyunOpenClient(addition)
   }
 
-  async init(): Promise<void> {
+  async getDetails(): Promise<{ total_space?: number; used_space?: number }> { try { const res: any = await this.client.openApiRequest("/user/getSpaceInfo", {}); const info = res?.personal_space_info || {}; return { total_space: Number(info.total_size) || 0, used_space: Number(info.used_size) || 0 } } catch { return {} } } async init(): Promise<void> {
     await this.client.init()
   }
 
