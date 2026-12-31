@@ -1,4 +1,4 @@
-import { resolvePath, getDb, getSettings, saveDb } from "../model/db"
+import { resolvePath, getDb, getSettings, saveDb } from "../model/db"; import { attachMountDetailsToChildren, getMountDetails } from "./details"
 import { isSafeUrl } from "../../pkg/http"
 import { encodeDownloadPath } from "../../pkg/path"
 import { canUseProxyEndpoint, normalizeExtList } from "../driver/proxy"
@@ -1551,7 +1551,7 @@ async function listItemsResolved(
     }
   })
 
-  // Ensure all items have calculated types
+  await attachMountDetailsToChildren(items, activeStorages, cleanListedPath, db); // Ensure all items have calculated types
   items.forEach((item) => {
     if (!item.type) {
       item.type = calcFileType(item.name, item.is_dir)
@@ -1632,7 +1632,7 @@ async function getItemResolved(
         size: 0,
         is_dir: true,
         modified: resolved.storage.modified || new Date().toISOString(),
-        sign: String(addition.root_folder_id || ""),
+        sign: String(addition.root_folder_id || ""), mount_details: (await getMountDetails(resolved.storage)) || undefined,
         type: 1,
         raw_url: "",
       },
